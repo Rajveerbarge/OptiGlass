@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Window & Door Production Optimizer</title>
+    <!-- Google Fonts for Modern Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4338ca;
+            --primary-hover: #3730a3;
+            --secondary: #10b981;
+            --secondary-hover: #059669;
+            --bg: #f3f4f6;
+            --card-bg: #ffffff;
+            --text-main: #111827;
+            --text-muted: #6b7280;
+            --border: #e5e7eb;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-hover));
+            color: white;
+            padding: 2.5rem 1rem;
+            text-align: center;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: -0.025em;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            color: #e0e7ff;
+            font-size: 1.1rem;
+            font-weight: 300;
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        @media(min-width: 768px) {
+            main {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.025);
+            transition: transform 0.2s ease-in-out;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+        }
+
+        .card h2 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-main);
+            border-bottom: 2px solid var(--bg);
+            padding-bottom: 0.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text-main);
+            font-size: 0.9rem;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        select {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            background-color: #f9fafb;
+        }
+
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(67, 56, 202, 0.2);
+            background-color: #fff;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .checkbox-group input {
+            width: 1.25rem;
+            height: 1.25rem;
+            accent-color: var(--primary);
+        }
+
+        .checkbox-group label {
+            margin: 0;
+            font-weight: 400;
+        }
+
+        .btn {
+            display: inline-block;
+            width: 100%;
+            padding: 0.875rem 1.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            text-align: center;
+            color: white;
+            background-color: var(--primary);
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.1s;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-success {
+            background-color: var(--secondary);
+            margin-top: 1rem;
+        }
+
+        .btn-success:hover {
+            background-color: var(--secondary-hover);
+        }
+
+        /* Results Panel */
+        #results-panel {
+            display: none;
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .stat-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            padding: 1.25rem 1rem;
+            border-radius: 8px;
+            text-align: center;
+            transition: all 0.2s ease;
+        }
+        
+        .stat-box:hover {
+            background: #ffffff;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-box .value {
+            display: block;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-box .label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 600;
+        }
+
+        .bar-visual {
+            margin-top: 2rem;
+            border-top: 1px solid var(--border);
+            padding-top: 1.5rem;
+        }
+        
+        .bar-row {
+            margin-bottom: 1.25rem;
+        }
+        
+        .bar-label {
+            font-size: 0.85rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .bar {
+            height: 32px;
+            background-color: #e2e8f0;
+            border-radius: 6px;
+            display: flex;
+            overflow: hidden;
+            border: 1px solid #cbd5e1;
+            box-shadow: inset 0 2px 4px 0 rgba(0, 0, 0, 0.06);
+        }
+
+        .cut {
+            height: 100%;
+            border-right: 1px solid rgba(255,255,255,0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.75rem;
+            font-weight: bold;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+            transition: opacity 0.2s;
+        }
+        
+        .cut:hover {
+            opacity: 0.9;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Production & Optimization Hub</h1>
+        <p>Advanced Bar Cutting Engine for Windows & Doors</p>
+    </header>
+
+    <main>
+        <!-- Input Form -->
+        <section class="card">
+            <h2>Job Specifications</h2>
+            <form id="optimizer-form">
+                <div class="form-group">
+                    <label for="windowCode">Window Code (Reference)</label>
+                    <input type="text" id="windowCode" name="windowCode" required placeholder="e.g. W-001">
+                </div>
+                
+                <div class="stat-grid" style="margin-bottom: 0;">
+                    <div class="form-group">
+                        <label for="width">Width (mm)</label>
+                        <input type="number" id="width" name="width" required min="300" max="4000" placeholder="1200">
+                    </div>
+                    <div class="form-group">
+                        <label for="height">Height (mm)</label>
+                        <input type="number" id="height" name="height" required min="300" max="4000" placeholder="1500">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="typology">Typology</label>
+                    <select id="typology" name="typology" required>
+                        <% if(typeof typologies !== 'undefined') { %>
+                            <% Object.keys(typologies).forEach(function(key) { %>
+                                <option value="<%= key %>"><%= typologies[key].name %></option>
+                            <% }); %>
+                        <% } %>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="finish">Finish / Color</label>
+                    <select id="finish" name="finish">
+                        <option value="Powder Coated White">Powder Coated White</option>
+                        <option value="Anodized Silver">Anodized Silver</option>
+                        <option value="Woodgrain">Woodgrain</option>
+                        <option value="Matte Black">Matte Black</option>
+                    </select>
+                </div>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="mesh" name="mesh">
+                    <label for="mesh">Include Mosquito Mesh</label>
+                </div>
+
+                <button type="submit" class="btn" style="margin-top: 2rem;">Run Optimization Engine</button>
+            </form>
+        </section>
+
+        <!-- Results Display -->
+        <section class="card" id="results-panel">
+            <h2>Optimization Results</h2>
+            
+            <div class="stat-grid">
+                <div class="stat-box">
+                    <span class="value" id="res-efficiency">0%</span>
+                    <span class="label">Material Efficiency</span>
+                </div>
+                <div class="stat-box">
+                    <span class="value" id="res-bars">0</span>
+                    <span class="label">Total Bars (6m)</span>
+                </div>
+                <div class="stat-box">
+                    <span class="value" id="res-waste">0</span>
+                    <span class="label">Total Waste (mm)</span>
+                </div>
+                <div class="stat-box">
+                    <span class="value" id="res-cuts">0</span>
+                    <span class="label">Total Cuts</span>
+                </div>
+            </div>
+
+            <div class="bar-visual" id="visual-bars">
+                <!-- Bars will be rendered here dynamically -->
+            </div>
+
+            <div class="action-buttons">
+                <button type="button" id="btn-pdf" class="btn btn-success">Download PDF Quote</button>
+                <button type="button" id="btn-excel" class="btn btn-success">Download Excel BOQ</button>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        document.getElementById('optimizer-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const submitBtn = e.target.querySelector('button[type="submit"]');
+            submitBtn.disabled = true;
+            submitBtn.innerText = 'Optimizing...';
+
+            const formData = {
+                windowCode: document.getElementById('windowCode').value,
+                width: document.getElementById('width').value,
+                height: document.getElementById('height').value,
+                typology: document.getElementById('typology').value,
+                finish: document.getElementById('finish').value,
+                mesh: document.getElementById('mesh').checked
+            };
+
+            try {
+                const response = await fetch('/optimize', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(formData)
+                });
+
+                if (!response.ok) throw new Error("Optimization failed.");
+
+                const data = await response.json();
+                renderResults(data);
+                
+                window.currentOptimizationData = data;
+
+            } catch (error) {
+                alert(error.message);
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerText = 'Run Optimization Engine';
+            }
+        });
+
+        function renderResults(data) {
+            const opt = data.optimization;
+            
+            document.getElementById('res-efficiency').innerText = opt.efficiency + '%';
+            document.getElementById('res-bars').innerText = opt.totalBarsNeeded;
+            document.getElementById('res-waste').innerText = opt.totalWaste;
+            
+            let totalCuts = 0;
+            opt.bars.forEach(b => totalCuts += b.cuts.length);
+            document.getElementById('res-cuts').innerText = totalCuts;
+
+            const visualContainer = document.getElementById('visual-bars');
+            visualContainer.innerHTML = '<h3 style="margin-bottom: 1rem; color: var(--text-main);">Cut Layout (6000mm Bars)</h3>';
+
+            const colors = [
+                '#4f46e5', '#0ea5e9', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6', '#ec4899'
+            ];
+
+            opt.bars.forEach((bar, index) => {
+                const barRow = document.createElement('div');
+                barRow.className = 'bar-row';
+                
+                const label = document.createElement('div');
+                label.className = 'bar-label';
+                label.innerHTML = `<span>Bar ${index + 1}</span> <span style="color: #ef4444;">Waste: ${bar.remaining}mm</span>`;
+                
+                const barElem = document.createElement('div');
+                barElem.className = 'bar';
+
+                bar.cuts.forEach((cut, cutIndex) => {
+                    const cutPct = (cut / bar.length) * 100;
+                    const cutElem = document.createElement('div');
+                    cutElem.className = 'cut';
+                    cutElem.style.width = cutPct + '%';
+                    cutElem.innerText = cut;
+                    cutElem.title = `${cut}mm`;
+                    cutElem.style.backgroundColor = colors[cutIndex % colors.length];
+                    barElem.appendChild(cutElem);
+                });
+
+                barRow.appendChild(label);
+                barRow.appendChild(barElem);
+                visualContainer.appendChild(barRow);
+            });
+
+            document.getElementById('results-panel').style.display = 'block';
+            
+            // Scroll to results
+            document.getElementById('results-panel').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        // Handle Downloads
+        document.getElementById('btn-pdf').addEventListener('click', async () => {
+            if(!window.currentOptimizationData) return;
+            
+            const btn = document.getElementById('btn-pdf');
+            btn.innerText = 'Generating...';
+            
+            try {
+                const response = await fetch('/download/pdf', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        windowCode: window.currentOptimizationData.windowCode,
+                        width: window.currentOptimizationData.dimensions.width,
+                        height: window.currentOptimizationData.dimensions.height,
+                        finish: window.currentOptimizationData.finish,
+                        mesh: window.currentOptimizationData.mesh
+                    })
+                });
+
+                const blob = await response.blob();
+                const url = window.URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `Quotation_${window.currentOptimizationData.windowCode}.pdf`;
+                a.click();
+                window.URL.revokeObjectURL(url);
+            } catch (err) {
+                console.error(err);
+                alert("Failed to generate PDF");
+            } finally {
+                btn.innerText = 'Download PDF Quote';
+            }
+        });
+
+        document.getElementById('btn-excel').addEventListener('click', async () => {
+            if(!window.currentOptimizationData) return;
+            
+            const btn = document.getElementById('btn-excel');
+            btn.innerText = 'Generating...';
+            
+            try {
+                const response = await fetch('/download/excel', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        windowCode: window.currentOptimizationData.windowCode,
+                        barsNeeded: window.currentOptimizationData.optimization.totalBarsNeeded
+                    })
+                });
+
+                const blob = await response.blob();
+                const url = window.URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `BOQ_${window.currentOptimizationData.windowCode}.xlsx`;
+                a.click();
+                window.URL.revokeObjectURL(url);
+            } catch (err) {
+                console.error(err);
+                alert("Failed to generate Excel");
+            } finally {
+                btn.innerText = 'Download Excel BOQ';
+            }
+        });
+    </script>
+</body>
+</html>

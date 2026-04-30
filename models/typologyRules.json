@@ -1,0 +1,40 @@
+{
+  "typologies": {
+    "sliding_2_track": {
+      "name": "2-Track Sliding Window",
+      "profiles": [
+        { "name": "Outer Frame Width", "formula": "width", "quantity": 2, "material": "aluminum" },
+        { "name": "Outer Frame Height", "formula": "height", "quantity": 2, "material": "aluminum" },
+        { "name": "Sash Width", "formula": "(width/2) + 20", "quantity": 4, "material": "aluminum" },
+        { "name": "Sash Height", "formula": "height - 60", "quantity": 4, "material": "aluminum" }
+      ],
+      "glass": {
+        "formula_width": "(width/2) - 40",
+        "formula_height": "height - 140",
+        "quantity": 2
+      },
+      "hardware": [
+        { "name": "Rollers", "quantity": 4 },
+        { "name": "Locks", "quantity": 1 }
+      ]
+    },
+    "casement": {
+      "name": "Casement Window",
+      "profiles": [
+        { "name": "Outer Frame Width", "formula": "width", "quantity": 2, "material": "aluminum" },
+        { "name": "Outer Frame Height", "formula": "height", "quantity": 2, "material": "aluminum" },
+        { "name": "Sash Width", "formula": "width - 45", "quantity": 2, "material": "aluminum" },
+        { "name": "Sash Height", "formula": "height - 45", "quantity": 2, "material": "aluminum" }
+      ],
+      "glass": {
+        "formula_width": "width - 120",
+        "formula_height": "height - 120",
+        "quantity": 1
+      },
+      "hardware": [
+        { "name": "Hinges", "quantity": 2 },
+        { "name": "Handle", "quantity": 1 }
+      ]
+    }
+  }
+}
